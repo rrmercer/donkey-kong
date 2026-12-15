@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Save Harley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #07060f; color: #ddd; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body { font-family: 'Press Start 2P', monospace; }
+  #wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; }
+  canvas {
+    display: block;
+    height: min(calc(100vh - 24px), calc((100vw - 16px) * 256 / 224));
+    aspect-ratio: 224 / 256;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #000; border-radius: 6px;
+    box-shadow: 0 0 0 3px #1c1a33, 0 0 48px #3a1f6699;
+  }
+  #touch { display: none; width: min(100vw, 520px); justify-content: space-between; align-items: center; padding: 0 16px; box-sizing: border-box; }
+  #touch button {
+    font: inherit; font-size: 14px; color: #fff; background: #2a2450; border: 2px solid #5b4fa8; border-radius: 10px;
+    width: 52px; height: 52px; touch-action: none;
+  }
+  #touch button.on { background: #5b4fa8; }
+  #touch .pad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 52px); gap: 6px; }
+  #touch .pad [data-k=up] { grid-column: 2; }
+  #touch .pad [data-k=left] { grid-column: 1; grid-row: 2; }
+  #touch .pad [data-k=down] { grid-column: 2; grid-row: 2; }
+  #touch .pad [data-k=right] { grid-column: 3; grid-row: 2; }
+  #touch .jump { width: 96px; height: 96px; border-radius: 50%; background: #7a2340; border-color: #e0456e; font-size: 12px; }
+  @media (pointer: coarse) {
+    #touch { display: flex; }
+    canvas { height: min(calc(100vh - 150px), calc((100vw - 16px) * 256 / 224)); }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="touch">
+    <div class="pad">
+      <button data-k="up">▲</button>
+      <button data-k="left">◀</button>
+      <button data-k="down">▼</button>
+      <button data-k="right">▶</button>
+    </div>
+    <button class="jump" data-k="jump">JUMP</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
